@@ -19,7 +19,6 @@ class Grid:
         self.box_length = 50
 
     def build(self):
-        """Populate state.grid with rects once size_ok is confirmed."""
         state = State()
         lines_x = int(self.height / self.box_length)
         lines_y = int(self.width / self.box_length)
@@ -48,14 +47,13 @@ class Grid:
             for i in range(lines_y):
                 pygame.draw.line(screen, 'red', ((i + 1) * self.box_length, 0), ((i + 1) * self.box_length, self.height))
         else:
-            # Draw filled grid
             colors = {
-                0: None,        # empty — outline only
-                1: 'white',     # wall
+                0: None,    
+                1: 'white', 
                 3: 'pink',
-                5: 'blue',      # start
-                7: 'purple',    # path
-                10: 'green',    # end
+                5: 'blue',      
+                7: 'purple',    
+                10: 'green',    
             }
             for row in state.grid:
                 for cell in row:
@@ -65,7 +63,6 @@ class Grid:
                     pygame.draw.rect(screen, 'red', cell[0], 1)
 
     def on_click(self, mouse_pos):
-        """Mark a cell as a wall on mouse click."""
         state = State()
         row = int(mouse_pos[1] / self.box_length)
         col = int(mouse_pos[0] / self.box_length)

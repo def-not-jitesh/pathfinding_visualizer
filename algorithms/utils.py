@@ -17,7 +17,6 @@ def get_neighbours(node):
 
 
 def mark_path_parents(parents, current):
-    """Trace path back from end to start using parent map."""
     state = State()
     current = parents[current]
     while parents[current] is not None:
@@ -27,7 +26,6 @@ def mark_path_parents(parents, current):
 
 
 def mark_path_stack(stack):
-    """Mark path from a DFS stack."""
     state = State()
     if len(stack) == 0:
         print("no path found")

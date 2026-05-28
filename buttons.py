@@ -7,8 +7,6 @@ from algorithms.dfs import dfs
 from algorithms.a_star import astar
 
 
-# --- Button action functions ---
-
 def run_bfs():
     state = State()
     if not state.starting_selected or not state.ending_selected:
@@ -72,8 +70,6 @@ def clear_grid():
         state.clear.pop()
 
 
-# --- Button class ---
-
 class Button:
     my_font = None
     color = 'red'
@@ -95,8 +91,6 @@ class Button:
     def click(self):
         self._on_click(*self._args, **self._kwargs)
 
-
-# --- ButtonManager singleton ---
 
 class ButtonManager:
     _instance = None

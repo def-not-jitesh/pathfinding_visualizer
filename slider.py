@@ -27,7 +27,6 @@ class Slider:
         grid = Grid()
         mouse_pos = pygame.mouse.get_pos()
 
-        # Draw base line
         pygame.draw.line(screen, 'red', (self.slider_min, self.slider_y), (self.slider_max, self.slider_y))
 
         dx = mouse_pos[0] - self.circle_center[0]
@@ -37,10 +36,8 @@ class Slider:
         if pygame.mouse.get_pressed()[0] and distance <= self.circle_radius * 5 and not state.size_ok:
             self.circle_center[0] = max(self.slider_min, min(mouse_pos[0], self.slider_max))
 
-            # Map slider position to box_length (10–100)
             ratio = (self.circle_center[0] - self.slider_min) / (self.slider_max - self.slider_min)
             grid.box_length = int(10 + ratio * 90)
 
-        # Draw filled portion and handle
         pygame.draw.line(screen, 'white', (self.slider_min, self.slider_y), (self.circle_center[0] - 10, self.slider_y), 10)
         pygame.draw.circle(screen, 'white', (self.circle_center[0], self.circle_center[1]), self.circle_radius)
